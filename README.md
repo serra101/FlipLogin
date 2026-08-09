@@ -1,14 +1,7 @@
 # FlipLogin — Secure Login & Admin Dashboard
 
 A Node.js/Express web application demonstrating a hardened login flow and a
-protected admin/landing dashboard. Built as a **team of 2** (each member
-receives the same team mark — add your names below).
-
-> **Team members**
-> - Member 1: _Your Name_
-> - Member 2: _Your Name_
-
----
+protected admin/landing dashboard. 
 
 ## Features at a glance
 
