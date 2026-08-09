@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<main class="stage">
+  <aside class="spine" aria-hidden="true">
+    <div class="index">FLIPLOGIN / ENROLL</div>
+    <div class="steps">
+      <div class="step active"><span class="num">01</span> Credentials</div>
+      <div class="step"><span class="num">02</span> Bind 2FA</div>
+      <div class="step"><span class="num">03</span> Enter</div>
+    </div>
+  </aside>
+
+  <section class="panel" role="region" aria-label="Create account">
+    <p class="eyebrow">Request access</p>
+    <h1 class="display">Claim your <em>key</em>.</h1>
+    <p class="lede">Create your credentials. You'll bind two-factor authentication in the next step.</p>
+
+    <div class="console" data-console>
+      <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+        <span class="tag">Rejected</span>
+        <ul><% errors.forEach(function (e) { %><li><%= e %></li><% }); %></ul>
+      <% } %>
+    </div>
+
+    <form method="POST" action="/register" data-flip="stage" autocomplete="off" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+      <div class="field">
+        <input type="text" id="username" name="username" placeholder=" "
+          value="<%= (typeof values !== 'undefined' && values.username) ? values.username : '' %>"
+          required autofocus />
+        <label for="username">Username</label>
+        <small class="hint">3–32 chars · letters, numbers, . _ -</small>
+      </div>
+
+      <div class="field">
+        <input type="email" id="email" name="email" placeholder=" "
+          value="<%= (typeof values !== 'undefined' && values.email) ? values.email : '' %>" required />
+        <label for="email">Email</label>
+      </div>
+
+      <div class="field">
+        <input type="password" id="password" name="password" placeholder=" " required />
+        <label for="password">Password</label>
+        <small class="hint">≥10 chars · upper, lower, number &amp; symbol</small>
+      </div>
+
+      <div class="field">
+        <input type="password" id="confirm" name="confirm" placeholder=" " required />
+        <label for="confirm">Confirm password</label>
+      </div>
+
+      <button type="submit" class="act">Create account <span class="arrow">→</span></button>
+    </form>
+
+    <div class="sub-links">
+      <a href="/login">Already enrolled? Enter</a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

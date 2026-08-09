@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<main class="stage">
+  <aside class="spine" aria-hidden="true">
+    <div class="index">FLIPLOGIN / ACCESS</div>
+    <div class="steps">
+      <div class="step active"><span class="num">01</span> Identity</div>
+      <div class="step"><span class="num">02</span> Verify</div>
+      <div class="step"><span class="num">03</span> Entry</div>
+    </div>
+  </aside>
+
+  <section class="panel" role="region" aria-label="Sign in">
+    <p class="eyebrow">Secure access</p>
+    <h1 class="display">Speak, and the <em>vault</em> listens.</h1>
+    <p class="lede">Enter your credentials. The chamber responds — green if it knows you, red if it doesn't.</p>
+
+    <div class="console" data-console>
+      <% if (typeof flash !== 'undefined' && flash) { %>
+        <span class="tag">Notice</span><ul><li><%= flash %></li></ul>
+      <% } %>
+      <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+        <span class="tag">Rejected</span>
+        <ul><% errors.forEach(function (e) { %><li><%= e %></li><% }); %></ul>
+      <% } %>
+    </div>
+
+    <form method="POST" action="/login" data-flip="grant-capable" autocomplete="off" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+      <div class="field">
+        <input type="text" id="identifier" name="identifier" placeholder=" "
+          value="<%= (typeof values !== 'undefined' && values.identifier) ? values.identifier : '' %>"
+          required autofocus />
+        <label for="identifier">Username or email</label>
+      </div>
+
+      <div class="field">
+        <input type="password" id="password" name="password" placeholder=" " required />
+        <label for="password">Password</label>
+      </div>
+
+      <button type="submit" class="act">Continue <span class="arrow">→</span></button>
+    </form>
+
+    <div class="sub-links">
+      <a href="/forgot">Forgot password</a>
+      <a href="/register">Request access</a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

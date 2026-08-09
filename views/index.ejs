@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+<main class="hero">
+  <p class="eyebrow">Secure access terminal</p>
+  <h1>A vault that <em>breathes</em>.</h1>
+  <p class="lede">
+    FlipLogin is a hardened authentication system. Every attempt gets a reaction —
+    the chamber flares green when it grants you passage, red when it turns you away.
+  </p>
+
+  <div class="cta">
+    <% if (typeof session !== 'undefined' && session.userId) { %>
+      <a href="/dashboard" class="act" data-puff>Enter dashboard <span class="arrow">→</span></a>
+    <% } else { %>
+      <a href="/login" class="act" data-puff>Enter <span class="arrow">→</span></a>
+      <a href="/register" class="act secondary">Request access</a>
+    <% } %>
+  </div>
+
+  <!--
+    Rotating feature showcase. The full list lives here as real markup so it
+    is present with JS disabled and for screen readers / SEO. When JS runs it
+    is replaced by a single element that cycles through each item: the title
+    types in, its one-liner fades in, holds, fades out, the title backspaces
+    away, then the next item begins.
+  -->
+  <section class="showcase" data-showcase aria-label="Security features">
+    <ul class="showcase-source" data-showcase-source>
+      <li data-title="Two factors">Password plus time-based one-time codes (TOTP) from any authenticator app.</li>
+      <li data-title="Hashed at rest">Passwords are salted and hashed with bcrypt — plaintext is never stored.</li>
+      <li data-title="Lockout">Repeated failures freeze the account and are rate-limited by IP.</li>
+      <li data-title="Recovery">Single-use, time-limited reset links delivered straight to your inbox.</li>
+      <li data-title="Device alerts">New-device sign-ins trigger instant email notifications.</li>
+      <li data-title="Hardened">Defends against SQL injection, XSS, and CSRF by default.</li>
+    </ul>
+
+    <div class="showcase-stage" data-showcase-stage aria-hidden="true">
+      <h2 class="showcase-title"><span data-sc-title></span><span class="sc-caret"></span></h2>
+      <p class="showcase-line" data-sc-line></p>
+    </div>
+  </section>
+</main>
+
+
+<%- include('partials/footer') %>

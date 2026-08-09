@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title : 'FlipLogin' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+  <div class="chamber-wash"></div>
+  <canvas id="fume-canvas" aria-hidden="true"></canvas>
+  <div class="iris" id="iris" aria-hidden="true"></div>
+
+  <header class="rail">
+    <a class="mark" href="/"><span class="dot"></span> FlipLogin</a>
+    <nav>
+      <% if (typeof session !== 'undefined' && session.userId) { %>
+        <span class="who"><%= session.username %></span>
+        <form method="POST" action="/logout" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button type="submit" class="ghost-btn">Sign out</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Enter</a>
+        <a href="/register">Request access</a>
+      <% } %>
+    </nav>
+  </header>

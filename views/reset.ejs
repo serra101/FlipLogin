@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+<main class="stage">
+  <aside class="spine" aria-hidden="true">
+    <div class="index">FLIPLOGIN / RECOVER</div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span> Request</div>
+      <div class="step active"><span class="num">02</span> Reset</div>
+      <div class="step"><span class="num">03</span> Enter</div>
+    </div>
+  </aside>
+
+  <section class="panel" role="region" aria-label="Choose a new password">
+    <p class="eyebrow">New password</p>
+    <h1 class="display">Forge a new <em>key</em>.</h1>
+
+    <div class="console <%= (typeof errors !== 'undefined' && errors && errors.length) ? 'err' : '' %>" data-console>
+      <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+        <span class="tag">Rejected</span>
+        <ul><% errors.forEach(function (e) { %><li><%= e %></li><% }); %></ul>
+      <% } %>
+    </div>
+
+    <% if (!valid) { %>
+      <p class="lede">This reset link is invalid or has expired.</p>
+      <div class="sub-links"><a href="/forgot">Request a new link</a></div>
+    <% } else { %>
+      <p class="lede">Choose a strong new password to seal your account.</p>
+      <form method="POST" action="/reset" data-flip="stage" autocomplete="off" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <input type="hidden" name="token" value="<%= token %>" />
+
+        <div class="field">
+          <input type="password" id="password" name="password" placeholder=" " required autofocus />
+          <label for="password">New password</label>
+          <small class="hint">≥10 chars · upper, lower, number &amp; symbol</small>
+        </div>
+
+        <div class="field">
+          <input type="password" id="confirm" name="confirm" placeholder=" " required />
+          <label for="confirm">Confirm new password</label>
+        </div>
+
+        <button type="submit" class="act">Update password <span class="arrow">→</span></button>
+      </form>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

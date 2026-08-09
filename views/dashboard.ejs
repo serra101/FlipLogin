@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+
+<main class="control">
+  <div class="control-head">
+    <div class="who-block">
+      <p class="eyebrow">Access granted</p>
+      <h1>Welcome, <em><%= user.username %></em>
+        <% if (isAdmin) { %><span class="badge-admin">Admin</span><% } %>
+      </h1>
+    </div>
+    <div class="seal <%= user.twofa ? '' : 'off' %>">
+      <div class="ring"><%= user.twofa ? '✓' : '!' %></div>
+      <div class="txt">Two-factor<strong><%= user.twofa ? 'Enabled' : 'Disabled' %></strong></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="module">
+      <h2>Identity</h2>
+      <dl class="spec">
+        <dt>User</dt><dd><%= user.username %></dd>
+        <dt>Email</dt><dd><%= user.email %></dd>
+        <dt>Role</dt><dd><%= user.role %></dd>
+        <dt>Enrolled</dt><dd><%= user.createdAt %></dd>
+      </dl>
+    </section>
+
+    <section class="module">
+      <h2>Known devices</h2>
+      <% if (!devices.length) { %>
+        <p class="empty">No devices recorded yet.</p>
+      <% } else { %>
+        <div class="devices">
+          <% devices.forEach(function (d) { %>
+            <div class="device">
+              <div>
+                <div class="ua"><%= d.userAgent || 'Unknown device' %></div>
+                <div class="sub">First seen <%= d.firstSeen %> · Last <%= d.lastSeen %></div>
+              </div>
+              <div class="ip"><%= d.ip || '—' %></div>
+            </div>
+          <% }); %>
+        </div>
+      <% } %>
+    </section>
+
+    <section class="module wide">
+      <h2>Access log</h2>
+      <% if (!recentEvents.length) { %>
+        <p class="empty">No login events yet.</p>
+      <% } else { %>
+        <ul class="timeline">
+          <% recentEvents.forEach(function (e) { %>
+            <li class="<%= e.success ? 'ok' : 'bad' %>">
+              <span class="node"></span>
+              <div class="when"><%= e.when %></div>
+              <div class="meta">
+                <span class="verdict"><%= e.success ? 'Granted' : 'Denied' %></span>
+                <span><%= e.ip || '—' %></span>
+                <span><%= e.reason || '—' %></span>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+
+    <% if (isAdmin) { %>
+      <section class="module wide">
+        <h2>Administrator</h2>
+        <p class="admin-note">
+          You hold an administrator key. This zone is gated by role-based access control —
+          only accounts with the admin role can reach it. Every entry above is recorded and
+          attributed to a device fingerprint.
+        </p>
+      </section>
+    <% } %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<main class="stage">
+  <aside class="spine" aria-hidden="true">
+    <div class="index">FLIPLOGIN / RECOVER</div>
+    <div class="steps">
+      <div class="step active"><span class="num">01</span> Request</div>
+      <div class="step"><span class="num">02</span> Reset</div>
+      <div class="step"><span class="num">03</span> Enter</div>
+    </div>
+  </aside>
+
+  <section class="panel" role="region" aria-label="Reset your password">
+    <p class="eyebrow">Password recovery</p>
+    <h1 class="display">Lost the <em>key</em>?</h1>
+
+    <% if (sent) { %>
+      <p class="lede">If an account exists for that email, a reset link is on its way. Check your inbox — or the server console in dev mode.</p>
+      <div class="console ok"><span class="tag">Transmission sent</span><ul><li>Follow the link within the time window to choose a new password.</li></ul></div>
+      <div class="sub-links"><a href="/login">Back to entrance</a></div>
+    <% } else { %>
+      <p class="lede">Enter your email and we'll send a single-use link to reset your password.</p>
+
+      <div class="console" data-console></div>
+
+      <form method="POST" action="/forgot" data-flip="stage" autocomplete="off" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div class="field">
+          <input type="email" id="email" name="email" placeholder=" " required autofocus />
+          <label for="email">Email</label>
+        </div>
+        <button type="submit" class="act">Send reset link <span class="arrow">→</span></button>
+      </form>
+
+      <div class="sub-links"><a href="/login">Back to entrance</a></div>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<main class="stage">
+  <aside class="spine" aria-hidden="true">
+    <div class="index">FLIPLOGIN / FAULT</div>
+  </aside>
+
+  <section class="panel" role="region" aria-label="Error">
+    <p class="eyebrow">System notice</p>
+    <h1 class="display"><%= typeof title !== 'undefined' ? title : 'Something went wrong' %></h1>
+    <p class="lede"><%= typeof message !== 'undefined' ? message : 'An unexpected error occurred.' %></p>
+    <div class="sub-links"><a href="/">Return to entrance</a></div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<main class="stage">
+  <aside class="spine" aria-hidden="true">
+    <div class="index">FLIPLOGIN / ACCESS</div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span> Identity</div>
+      <div class="step active"><span class="num">02</span> Verify</div>
+      <div class="step"><span class="num">03</span> Entry</div>
+    </div>
+  </aside>
+
+  <section class="panel" role="region" aria-label="Two-factor verification">
+    <p class="eyebrow">Second factor</p>
+    <h1 class="display">One more <em>breath</em>.</h1>
+    <p class="lede">Enter the six-digit code from your authenticator app to complete entry.</p>
+
+    <div class="console" data-console>
+      <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+        <span class="tag">Rejected</span>
+        <ul><% errors.forEach(function (e) { %><li><%= e %></li><% }); %></ul>
+      <% } %>
+    </div>
+
+    <form method="POST" action="/login/2fa" data-flip="grant-capable" autocomplete="off" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+      <div class="field code-field">
+        <input type="text" id="token" name="token" placeholder=" "
+          inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus />
+        <label for="token">Code</label>
+      </div>
+
+      <button type="submit" class="act">Verify &amp; enter <span class="arrow">→</span></button>
+    </form>
+
+    <div class="sub-links">
+      <a href="/login">Back to start</a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

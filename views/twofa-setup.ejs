@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<main class="stage">
+  <aside class="spine" aria-hidden="true">
+    <div class="index">FLIPLOGIN / ENROLL</div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span> Credentials</div>
+      <div class="step active"><span class="num">02</span> Bind 2FA</div>
+      <div class="step"><span class="num">03</span> Enter</div>
+    </div>
+  </aside>
+
+  <section class="panel" role="region" aria-label="Set up two-factor authentication">
+    <p class="eyebrow">Bind your second factor</p>
+    <h1 class="display">Etch the <em>sigil</em>.</h1>
+    <p class="lede">Scan the code with an authenticator app (Google Authenticator, Authy, 1Password), then confirm to seal it.</p>
+
+    <div class="console" data-console>
+      <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+        <span class="tag">Rejected</span>
+        <ul><% errors.forEach(function (e) { %><li><%= e %></li><% }); %></ul>
+      <% } %>
+    </div>
+
+    <div class="qr-frame"><img src="<%= qr %>" alt="Two-factor QR code" /></div>
+
+    <div class="secret-key">
+      <span class="tag">Manual key</span>
+      <code><%= secret %></code>
+    </div>
+
+    <form method="POST" action="/2fa/setup" data-flip="stage" autocomplete="off" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+      <div class="field code-field">
+        <input type="text" id="token" name="token" placeholder=" "
+          inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus />
+        <label for="token">Code</label>
+      </div>
+
+      <button type="submit" class="act">Seal &amp; enable <span class="arrow">→</span></button>
+    </form>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
